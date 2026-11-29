@@ -12,6 +12,9 @@ if TYPE_CHECKING:
 
 
 class User(Base, UUIDMixin, TimestampMixin):
+    """
+    SQLAlchemy model representing an authenticated user account with RBAC role within an organization.
+    """
     __tablename__ = "users"
 
     organization_id: Mapped[uuid.UUID] = mapped_column(
