@@ -14,7 +14,15 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class ModelRouter:
+    """
+    Intelligent multi-model router with task-based selection and automatic provider failover.
+
+    Routes tasks (e.g. classification, deep reasoning, personalization) to the most cost-effective
+    and capable LLM provider, providing graceful fallback to secondary providers or mock simulation.
+    """
+
     def __init__(self):
+        """Initializes ModelRouter with configured provider adapters (OpenAI, Anthropic, Gemini, Mock)."""
         self.providers: Dict[str, LLMProvider] = {
             "openai": OpenAIProvider(),
             "anthropic": AnthropicProvider(),
@@ -44,6 +52,18 @@ class ModelRouter:
         temperature: float = 0.2,
         max_retries: int = 2,
     ) -> LLMResponse:
+        """
+        Executes generation with exponential backoff and cascading multi-provider failover.
+
+        Args:
+            messages (List[ChatMessage]): Prompt messages.
+            task_type (str): Category of task for model selection. Defaults to 'general'.
+            temperature (float): Sampling temperature. Defaults to 0.2.
+            max_retries (int): Number of retries per provider before failing over. Defaults to 2.
+
+        Returns:
+            LLMResponse: Response received from the first successful provider or mock fallback.
+        """
         model = self.select_model(task_type)
         provider_order = [settings.DEFAULT_LLM_PROVIDER, "anthropic", "gemini", "mock"]
 
@@ -94,6 +114,21 @@ class ModelRouter:
         task_type: str = "general",
         temperature: float = 0.1,
     ) -> T:
+        """
+        Generates validated Pydantic models with multi-provider fallback.
+
+        Attempts structured extraction across configured providers sequentially,
+        falling back to the local deterministic mock provider if upstream APIs fail.
+
+        Args:
+            messages (List[ChatMessage]): Input prompt messages.
+            response_schema (Type[T]): Expected Pydantic model class.
+            task_type (str): Category for model selection. Defaults to 'general'.
+            temperature (float): Sampling temperature. Defaults to 0.1.
+
+        Returns:
+            T: Instantiated and schema-validated response object.
+        """
         provider_order = [settings.DEFAULT_LLM_PROVIDER, "anthropic", "gemini", "mock"]
         seen = set()
         unique_providers = [p for p in provider_order if not (p in seen or seen.add(p))]

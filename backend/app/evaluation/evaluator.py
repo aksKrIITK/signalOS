@@ -9,7 +9,23 @@ from app.core.logging import logger
 
 
 class AgentEvaluator:
+    """
+    Automated benchmark evaluation harness for the SDR LangGraph pipeline.
+
+    Assesses agent accuracy against curated test cases, verifying tool selection,
+    qualification score ranges, groundedness, and latency metrics.
+    """
+
     async def evaluate_case(self, case: EvalCase) -> EvalResult:
+        """
+        Executes an end-to-end evaluation run for a single benchmark test case.
+
+        Args:
+            case (EvalCase): Test case specification with target inputs and expected outputs.
+
+        Returns:
+            EvalResult: Benchmark score results including groundedness, tool accuracy, and latency.
+        """
         logger.info("evaluating_benchmark_case", case_id=case.id, name=case.name)
         start_time = time.time()
 
@@ -69,6 +85,12 @@ class AgentEvaluator:
         )
 
     async def run_suite(self) -> EvalSummary:
+        """
+        Executes the complete benchmark suite across all evaluation dataset cases.
+
+        Returns:
+            EvalSummary: Aggregated pass rate, average groundedness, total cost, and run metrics.
+        """
         results: List[EvalResult] = []
         for case in EVALUATION_DATASET:
             res = await self.evaluate_case(case)
