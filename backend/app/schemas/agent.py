@@ -5,18 +5,21 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class ResearchPlan(BaseModel):
+    """Schema representing structured account research steps and tool allowances."""
     steps: List[str] = Field(description="Sequential research steps to gather intelligence")
     required_tools: List[str] = Field(description="Allowed tool names for these steps")
     reasoning_summary: str = Field(description="Concise rationale for the plan")
 
 
 class EvidenceClaim(BaseModel):
+    """Schema attributing specific assertions in generated copy to verified source evidence."""
     claim: str
     source: str
     confidence: float = 1.0
 
 
 class PersonalizedEmail(BaseModel):
+    """Schema for LLM-generated personalized outbound sales communications."""
     subject: str
     opening_line: str
     pain_point: str
@@ -27,6 +30,7 @@ class PersonalizedEmail(BaseModel):
 
 
 class ToolCallResponse(BaseModel):
+    """API response model representing sequential tool executions during an agent run."""
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
@@ -41,6 +45,7 @@ class ToolCallResponse(BaseModel):
 
 
 class AgentRunResponse(BaseModel):
+    """API response model containing telemetry, state, and outputs of an agent run."""
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
@@ -62,6 +67,7 @@ class AgentRunResponse(BaseModel):
 
 
 class ApprovalActionRequest(BaseModel):
+    """Payload for approving or rejecting a pending agent outreach draft."""
     action: str = Field(description="'APPROVE' or 'REJECT'")
     feedback: Optional[str] = None
     edited_subject: Optional[str] = None
@@ -69,6 +75,7 @@ class ApprovalActionRequest(BaseModel):
 
 
 class StreamEvent(BaseModel):
+    """SSE broadcast event representing real-time execution progress updates."""
     event: str
     agent_run_id: str
     step: Optional[str] = None

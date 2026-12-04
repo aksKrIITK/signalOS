@@ -19,6 +19,20 @@ MODEL_PRICING: Dict[str, Dict[str, float]] = {
 
 
 def calculate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
+    """
+    Computes total operational inference cost in USD for a completion request.
+
+    Matches model names against the pricing table and multiplies token volume by
+    respective input and output rates per 1,000 tokens.
+
+    Args:
+        model (str): Name or family of the LLM used (e.g. 'gpt-4o', 'gemini-1.5-flash').
+        input_tokens (int): Prompt token volume.
+        output_tokens (int): Completion token volume.
+
+    Returns:
+        float: Computed cost in USD rounded to 6 decimal places.
+    """
     pricing = MODEL_PRICING.get(model.lower())
     if not pricing:
         # Check partial match
