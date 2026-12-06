@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 
 
 class ICPDefinition(BaseModel):
+    """Configuration criteria defining the Ideal Customer Profile for campaign lead targeting."""
     industry: Optional[str] = "B2B SaaS"
     location: Optional[str] = "India"
     min_employees: Optional[int] = 50
@@ -13,6 +14,7 @@ class ICPDefinition(BaseModel):
 
 
 class SignalDefinition(BaseModel):
+    """Specification of required buying signals and their respective scoring weights."""
     required_signals: List[str] = Field(
         default_factory=lambda: [
             "recent funding",
@@ -34,6 +36,7 @@ class SignalDefinition(BaseModel):
 
 
 class CampaignCreate(BaseModel):
+    """Payload schema for instantiating a new autonomous outreach campaign."""
     name: str
     description: Optional[str] = None
     icp_definition: ICPDefinition = Field(default_factory=ICPDefinition)
@@ -41,6 +44,7 @@ class CampaignCreate(BaseModel):
 
 
 class CampaignUpdate(BaseModel):
+    """Payload schema for modifying campaign parameters and status."""
     name: Optional[str] = None
     description: Optional[str] = None
     status: Optional[str] = None
@@ -49,6 +53,7 @@ class CampaignUpdate(BaseModel):
 
 
 class CampaignProgressResponse(BaseModel):
+    """Execution progress metrics for leads attached to a campaign."""
     total: int
     processed: int
     failed: int
@@ -57,6 +62,7 @@ class CampaignProgressResponse(BaseModel):
 
 
 class CampaignResponse(BaseModel):
+    """API response model containing full campaign configuration and progress."""
     id: uuid.UUID
     organization_id: uuid.UUID
     name: str
@@ -71,6 +77,7 @@ class CampaignResponse(BaseModel):
 
 
 class CampaignRunResponse(BaseModel):
+    """API response acknowledging a background campaign worker launch."""
     job_id: str
     status: str
     message: str
