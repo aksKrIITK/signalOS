@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 
 class EvalCase(BaseModel):
+    """Specification of a benchmark test case with expected tools, signals, and scoring bounds."""
     id: str
     name: str
     input: Dict[str, Any]
@@ -13,6 +14,7 @@ class EvalCase(BaseModel):
 
 
 class EvalResult(BaseModel):
+    """Scored evaluation result for a benchmark test case."""
     case_id: str
     name: str
     passed: bool
@@ -25,6 +27,7 @@ class EvalResult(BaseModel):
 
 
 class EvalSummary(BaseModel):
+    """Aggregated benchmark suite scorecard and metrics summary."""
     total_cases: int
     passed_cases: int
     success_rate: float

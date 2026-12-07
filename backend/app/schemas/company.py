@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict
 
 
 class ContactCreate(BaseModel):
+    """Payload schema for creating or discovering a new contact persona."""
     first_name: str
     last_name: Optional[str] = None
     email: Optional[str] = None
@@ -13,6 +14,7 @@ class ContactCreate(BaseModel):
 
 
 class ContactResponse(BaseModel):
+    """API response model representing a contact entity."""
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
@@ -27,6 +29,7 @@ class ContactResponse(BaseModel):
 
 
 class CompanyCreate(BaseModel):
+    """Payload schema for registering or enriching a company account."""
     name: str
     domain: str
     industry: Optional[str] = None
@@ -37,6 +40,7 @@ class CompanyCreate(BaseModel):
 
 
 class CompanyResponse(BaseModel):
+    """API response model representing a company account and linked contacts."""
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
