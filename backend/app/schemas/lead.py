@@ -5,6 +5,7 @@ from app.schemas.company import CompanyResponse, ContactResponse
 
 
 class LeadScoreBreakdown(BaseModel):
+    """Detailed explainability breakdown of qualification scoring factors."""
     score: float
     reasons: List[str] = []
     signals: List[str] = []
@@ -14,6 +15,7 @@ class LeadScoreBreakdown(BaseModel):
 
 
 class LeadCreate(BaseModel):
+    """Payload schema for registering or capturing a new prospective lead."""
     company_id: uuid.UUID
     contact_id: Optional[uuid.UUID] = None
     status: Optional[str] = "NEW"
@@ -23,12 +25,14 @@ class LeadCreate(BaseModel):
 
 
 class LeadUpdate(BaseModel):
+    """Payload schema for updating lead status or qualification score."""
     status: Optional[str] = None
     score: Optional[float] = None
     score_reason: Optional[Dict[str, Any]] = None
 
 
 class LeadResponse(BaseModel):
+    """API response model containing full lead profile, company, contact, and score."""
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
